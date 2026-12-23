@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG evaluation — Sanjay Kumaran</title>
-<meta name="description" content="How our Microsoft Hackathon team used synthetic questions to evaluate retrieval on a user’s own documents.">
+<title>R.A.G.E. — Retrieval-Augmented Generation Evaluation — Sanjay Kumaran</title>
+<meta name="description" content="How our Microsoft Hackathon team built R.A.G.E. to use synthetic questions to evaluate retrieval on a user’s own documents.">
 <link rel="canonical" href="https://sanjaykumaran.com/projects/rag.html">
 <link rel="stylesheet" href="../style.css">
 </head><body><main class="study">
 <div class="studybar"><a href="../projects.html">← All projects</a><a href="../index.html">Sanjay Kumaran</a></div>
 <small>2024 · Microsoft Hackathon winner</small>
-<h1>RAG evaluation</h1>
+<h1>R.A.G.E.</h1>
+<p class="role">Retrieval-Augmented Generation Evaluation</p>
 <p class="lead">Which model can find the right passage in your documents? Our team built a tool that turns those documents into a set of test questions.</p>
-<p class="role">Retrieval evaluation · Azure AI Search · Azure OpenAI · Open-source models</p>
+<p class="role">Azure AI Search · Azure OpenAI · Open-source models</p>
 
 <h2>Why test retrieval separately?</h2>
 <p>In retrieval-augmented generation (RAG), a search system finds passages for a language model to use when writing an answer. If the answer is wrong, it helps to know whether the model ever saw the information it needed.</p>
@@ -18,7 +19,7 @@
 <h2>01 · Upload a document</h2>
 <p>I worked on an interactive tool that let people drop their own documents into a browser. Our dataset generator split the text into passages and used them to produce synthetic questions. That gave us a starting set of queries specific to each collection.</p>
 
-<figure class="rag-screen"><a href="../images/rag-upload.png"><picture><source media="(max-width: 600px)" srcset="../images/rag-upload-compact.png"><img src="../images/rag-upload.png" alt="The Azure RAG Evaluation System generating a dataset from a PDF about Prompt flow in Azure AI Studio."></picture></a><figcaption>Generating questions from a PDF<a href="../images/rag-upload.png">Full size ↗</a></figcaption></figure>
+<figure class="rag-screen"><a href="../images/rag-upload.png"><picture><source media="(max-width: 600px)" srcset="../images/rag-upload-compact.png"><img src="../images/rag-upload.png" alt="R.A.G.E. generating a dataset from a PDF about Prompt flow in Azure AI Studio."></picture></a><figcaption>Generating questions from a PDF<a href="../images/rag-upload.png">Full size ↗</a></figcaption></figure>
 <h2>02 · Configure the search index</h2>
 <p>Each generated question appears alongside the IDs of its source passages. You can remove a question, select an embedding model and adjust two settings. The retrieval threshold sets the minimum score for a match. Top K limits how many passages the search returns.</p>
 <figure class="rag-screen"><a href="../images/rag-index.png"><img src="../images/rag-index.png" alt="Index configuration with the ada-002 embedding model, a retrieval threshold of 0.36 and Top K set to 8."></a><figcaption>Reviewing questions and tuning retrieval<a href="../images/rag-index.png">Full size ↗</a></figcaption></figure>
