@@ -122,10 +122,10 @@ header{padding:16px 0}nav{gap:5vw;top:70px}
 nav [aria-current]{text-decoration:underline;text-underline-offset:7px}
 #work{border-top:1px solid var(--line);padding-top:56px}
 @media(max-width:700px){.portfolio{margin-top:55px;padding-top:32px}}
-.talk .onstage{width:100%;padding:0;margin:0}
-.onstage a{display:block;text-decoration:none;font-size:14px}
-.onstage img{display:block;margin-bottom:16px}
-.onstage img[hidden]{display:none}
+.onstage{position:relative;padding-bottom:92px}
+.onstage a{display:block;width:75%;position:absolute;left:-20%;bottom:0;z-index:1;font-size:12px;text-decoration:none;text-align:center;transform:rotate(-6deg);background:white;padding:8px;box-shadow:0 7px 32px #18469d26}
+.onstage a img{transform:none;box-shadow:none;border:none;padding:0;display:block;margin-bottom:6px}
+.onstage a img[hidden]{display:none}
 .portfolio{padding-top:56px}
 .scope{max-width:740px;margin:0 0 28px;font-size:20px;line-height:1.5}
 .filters{margin-bottom:38px}
