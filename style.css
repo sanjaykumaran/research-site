@@ -164,3 +164,8 @@ audio{width:100%;height:38px;margin:0 0 20px}
 .hackteam button{padding:7px 14px;font-size:15px;border-radius:24px}
 .hackteam button[aria-pressed=true]{background:#eaf1ff}
 .hackteam img{display:block;aspect-ratio:16/9;object-fit:contain;background:#f7f9ff}
+.rag-screen{margin:24px 0 48px}
+.rag-screen>a{display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 28px #132c570d;cursor:zoom-in}
+.study .rag-screen img{display:block;margin:0}
+.rag-screen figcaption{justify-content:space-between;align-items:baseline;margin:12px 0;letter-spacing:normal;text-align:left;color:#465c7f;font-size:14px}
+.rag-screen figcaption a{white-space:nowrap}

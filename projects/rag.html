@@ -11,20 +11,29 @@
 <h1>RAG evaluation</h1>
 <p class="lead">Which model can find the right passage in your documents? Our team built a tool that turns those documents into a set of test questions.</p>
 <p class="role">Retrieval evaluation · Azure AI Search · Azure OpenAI · Open-source models</p>
+
+<h2>Why test retrieval separately?</h2>
+<p>In retrieval-augmented generation (RAG), a search system finds passages for a language model to use when writing an answer. If the answer is wrong, it helps to know whether the model ever saw the information it needed.</p>
+<p>Imagine asking how long you have to return a purchase. A search result might mention refunds several times and still leave out the deadline. That’s the distinction I wanted our tool to make visible. Did the search actually find the passage that answers the question?</p>
+<h2>01 · Upload a document</h2>
+<p>I worked on an interactive tool that let people drop their own documents into a browser. Our dataset generator split the text into passages and used them to produce synthetic questions. That gave us a starting set of queries specific to each collection.</p>
+
+<figure class="rag-screen"><a href="../images/rag-upload.png"><picture><source media="(max-width: 600px)" srcset="../images/rag-upload-compact.png"><img src="../images/rag-upload.png" alt="The Azure RAG Evaluation System generating a dataset from a PDF about Prompt flow in Azure AI Studio."></picture></a><figcaption>Generating questions from a PDF<a href="../images/rag-upload.png">Full size ↗</a></figcaption></figure>
+<h2>02 · Configure the search index</h2>
+<p>Each generated question appears alongside the IDs of its source passages. You can remove a question, select an embedding model and adjust two settings. The retrieval threshold sets the minimum score for a match. Top K limits how many passages the search returns.</p>
+<figure class="rag-screen"><a href="../images/rag-index.png"><img src="../images/rag-index.png" alt="Index configuration with the ada-002 embedding model, a retrieval threshold of 0.36 and Top K set to 8."></a><figcaption>Reviewing questions and tuning retrieval<a href="../images/rag-index.png">Full size ↗</a></figcaption></figure>
+<h2>03 · Compare the results</h2>
+<p>In this example, we kept Top K at 8 and the retrieval threshold at 0.36 across three models. Snowflake Arctic Embed M Long retrieved 67% of the relevant passages, compared with 50% for each of the other two models. Its precision was 33%, so only about one in three returned passages was relevant.</p>
+<figure class="rag-screen"><a href="../images/rag-comparison.png"><img src="../images/rag-comparison.png" alt="Three evaluations side by side showing precision, recall, context precision and NDCG. Evaluation 2 scored highest on all four metrics in this run."></a><figcaption>Comparing three embedding models<a href="../images/rag-comparison.png">Full size ↗</a></figcaption></figure>
+<h2>How the system works</h2>
+<figure class="evidence"><a href="../images/rag-workflow.pdf"><img src="../images/rag-workflow.png" alt="Project workflow from document upload through dataset generation, embedding, indexing and retrieval evaluation to model selection"></a><figcaption><a href="../images/rag-workflow.pdf">Open the original workflow diagram (PDF) ↗</a></figcaption></figure>
+<h2>What I’d test next</h2>
+<p>A question generated from a passage can borrow its vocabulary. A real customer might ask “Can I still send this back?” when the policy says “return window.” I’d compare results on generated questions with results on independently written queries to see whether the same model still comes out ahead.</p>
+<h2>Our hackathon team</h2>
 <figure class="hackteam">
 <a id="photoLink" href="../images/rag-full-team.jpg"><img id="teamPhoto" src="../images/rag-full-team.jpg" alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside"></a>
 <figcaption><button aria-pressed="true" data-photo="rag-full-team" data-alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside">Full team</button><button aria-pressed="false" data-photo="rag-team" data-alt="Six of us at the 2024 Microsoft Hackathon">Event photo</button></figcaption>
 </figure>
-<h2>Why test retrieval separately?</h2>
-<p>In retrieval-augmented generation (RAG), a search system finds passages for a language model to use when writing an answer. If the answer is wrong, it helps to know whether the model ever saw the information it needed.</p>
-<p>Imagine asking how long you have to return a purchase. A search result might mention refunds several times and still leave out the deadline. That’s the distinction I wanted our tool to make visible. Did the search actually find the passage that answers the question?</p>
-<h2>From documents to a test set</h2>
-<p>I worked on an interactive tool that let people drop their own documents into a browser. Our dataset generator split the text into passages and used them to produce synthetic questions. That gave us a starting set of queries specific to each collection.</p>
-<figure class="evidence"><a href="../images/rag-workflow.pdf"><img src="../images/rag-workflow.png" alt="Project workflow from document upload through dataset generation, embedding, indexing and retrieval evaluation to model selection"></a><figcaption><a href="../images/rag-workflow.pdf">Open the original workflow diagram (PDF) ↗</a></figcaption></figure>
-<h2>Comparing models</h2>
-<p>The evaluation step turned the passages into embeddings, built a search index and ran retrieval tests. The idea was to compare candidate models on the same questions and documents, then use those results to guide model selection.</p>
-<h2>What I’d test next</h2>
-<p>A question generated from a passage can borrow its vocabulary. A real customer might ask “Can I still send this back?” when the policy says “return window.” I’d compare results on generated questions with results on independently written queries to see whether the same model still comes out ahead.</p>
 <div class="studybar"><a href="../projects.html">← All projects</a><a href="dhyan.html">Next · Dhyan →</a></div>
 </main>
 <script>
