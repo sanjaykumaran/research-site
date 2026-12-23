@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperThin — Interactive paper | Sanjay Kumaran</title>
+<meta name="description" content="At the 2014 MIT Media Lab Design and Innovation Workshop in Mumbai, our team turned a sheet of paper into a foldable game display using a Kinect and a projector.">
+<link rel="canonical" href="https://sanjaykumaran.com/projects/paperthin.html">
+<link rel="stylesheet" href="../style.css">
+</head><body><main class="study">
+<div class="studybar"><a href="../projects.html">← All projects</a><a href="../index.html">Sanjay Kumaran</a></div>
+<small>2014 · Interaction design · Mumbai</small>
+<h1>PaperThin</h1>
+<p class="lead">What happens to a game when you fold the screen in half? Our team used a Kinect and a projector to turn ordinary paper into a display that could change size in your hands.</p>
+<p class="role">MIT Media Lab Design and Innovation Workshop · Magical Interfaces</p>
+<figure class="evidence">
+<a class="frame movie" href="https://vimeo.com/95650954"><img src="https://i.vimeocdn.com/video/475619759-c0d866ddc368f1cd3d95ee34bbbad8c28304e71b2d0918e6956d04ac8ee4f2d8-d_640?region=us" alt="PaperThin workshop demo on Vimeo" onerror="this.hidden=true"><span>▶ &nbsp; Watch PaperThin</span></a>
+<figcaption><a href="https://vimeo.com/95650954">Watch the original demo on Vimeo · 1:29 ↗</a></figcaption>
+</figure>
+<h2>Putting the controls in the paper</h2>
+<p>When my brother and I made our first games, we knew the size and shape of the screen before we wrote any code. At the MIT Media Lab workshop in Mumbai, I joined a team working on a game where the player could change both.</p>
+<p>We projected the game onto a sheet of paper. Tilting the sheet gave us a way to steer, much like tilting a phone. The paper itself held no electronics. A depth sensor watched it from outside.</p>
+<h2>Keeping the image on the page</h2>
+<p>The Kinect measured the position of the paper. The projector needed to know where to send the image. Those two devices saw the same sheet from different angles, so a rectangle in one view could look like a trapezoid in the other.</p>
+<p>We used a geometric mapping called a homography to connect the two views. Think of matching the four corners of the game to the four corners of the visible paper. As the sheet moved, the projection had to follow it.</p>
+<h2>What happened when we folded it?</h2>
+<p>Folding the sheet gave the game a smaller surface to fit. Our prototype could handle up to five folds as long as the visible surface stayed roughly square. A long, narrow strip was outside the range we designed for.</p>
+<p>We also considered what moving the sheet toward or away from the sensor could do. In a map, that motion could control zoom. In a building plan, it could move between floors. Both ideas use the distance of the paper itself as a control.</p>
+<h2>Team and mentors</h2>
+<p>I worked with Abhas Sinha, Shreyas Kapur, Parul Verma, Manasa Sridhar and Sanket Sharma. Anirudh Sharma and Valentin Heun mentored our team.</p>
+<div class="links"><a href="https://speakerdeck.com/touchaddict/report-magical-interfaces-mit-media-lab-design-and-innovation-workshop-2014-mumbai">Workshop report · slides 18–19 ↗</a><a href="https://vimeo.com/95650954">Demo and credits ↗</a></div>
+<div class="studybar"><a href="../projects.html">← All projects</a><a href="dhyan.html">Next · Dhyan →</a></div>
+</main></body></html>
