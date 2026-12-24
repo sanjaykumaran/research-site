@@ -13,6 +13,10 @@
 <p class="lead">Which model can find the right passage in your documents? Our team built a tool that turns those documents into a set of test questions.</p>
 <p class="role">Azure AI Search · Azure OpenAI · Open-source models</p>
 
+<figure class="hackteam">
+<a id="photoLink" href="../images/rag-full-team.jpg"><img id="teamPhoto" src="../images/rag-full-team.jpg" alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside"></a>
+<figcaption><button aria-pressed="true" data-photo="rag-full-team" data-alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside">Full team</button><button aria-pressed="false" data-photo="rag-team" data-alt="Six of us at the 2024 Microsoft Hackathon">Event photo</button></figcaption>
+</figure>
 <h2>Why test retrieval separately?</h2>
 <p>In retrieval-augmented generation (RAG), a search system finds passages for a language model to use when writing an answer. If the answer is wrong, it helps to know whether the model ever saw the information it needed.</p>
 <p>Imagine asking how long you have to return a purchase. A search result might mention refunds several times and still leave out the deadline. That’s the distinction I wanted our tool to make visible. Did the search actually find the passage that answers the question?</p>
@@ -30,11 +34,7 @@
 <figure class="evidence"><a href="../images/rag-workflow.pdf"><img src="../images/rag-workflow.png" alt="Project workflow from document upload through dataset generation, embedding, indexing and retrieval evaluation to model selection"></a><figcaption><a href="../images/rag-workflow.pdf">Open the original workflow diagram (PDF) ↗</a></figcaption></figure>
 <h2>What I’d test next</h2>
 <p>A question generated from a passage can borrow its vocabulary. A real customer might ask “Can I still send this back?” when the policy says “return window.” I’d compare results on generated questions with results on independently written queries to see whether the same model still comes out ahead.</p>
-<h2>Our hackathon team</h2>
-<figure class="hackteam">
-<a id="photoLink" href="../images/rag-full-team.jpg"><img id="teamPhoto" src="../images/rag-full-team.jpg" alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside"></a>
-<figcaption><button aria-pressed="true" data-photo="rag-full-team" data-alt="Our Microsoft Hackathon team behind the Hack sign, with four teammates pictured alongside">Full team</button><button aria-pressed="false" data-photo="rag-team" data-alt="Six of us at the 2024 Microsoft Hackathon">Event photo</button></figcaption>
-</figure>
+
 <div class="studybar"><a href="../projects.html">← All projects</a><a href="paperthin.html">Next · PaperThin →</a></div>
 </main>
 <script>
